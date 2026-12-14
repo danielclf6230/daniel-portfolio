@@ -1,153 +1,121 @@
-import './index.scss'
-import Loader from 'react-loaders'
 import AnimatedLetters from '../AnimatedLetters'
-import { useEffect, useState } from 'react'
+import 'leaflet/dist/leaflet.css'
+import './index.scss'
+import { useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
+import { CircleMarker, MapContainer, TileLayer } from 'react-leaflet'
+import { FiArrowUpRight, FiMail, FiMapPin, FiSend } from 'react-icons/fi'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 
 const SERVICE_ID = 'service_u1on40i'
 const TEMPLATE_ID = 'template_a9csy48'
 const PUBLIC_KEY = '4WR6IuD-U9RdzCu0h'
+const calgary = [51.05, -114.07]
+const email = 'daniel@allenchow.com'
 
 const Contact = () => {
-  const [letterClass, setLetterClass] = useState('text-animate')
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
+  const [status, setStatus] = useState('idle')
+  const sending = status === 'sending'
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setForm({
-      ...form,
-      [name]: value,
-    })
-  }
+  const sendEmail = async (event) => {
+    event.preventDefault()
+    if (sending) return
 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setLetterClass('text-animate-hover')
-    }, 3000)
-
-    return () => clearTimeout(timeoutId)
-  }, [])
-
-  const sendEmail = (e) => {
-    e.preventDefault()
-
-    emailjs
-      .send(
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    setStatus('sending')
+    try {
+      await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          from_name: form.name,
+          from_name: fields.get('name'),
           to_name: 'Daniel Chow',
-          from_email: form.email,
-          subject: form.subject,
-          message: form.message,
+          from_email: fields.get('email'),
+          subject: fields.get('subject'),
+          message: fields.get('message'),
         },
         PUBLIC_KEY
       )
-      .then(
-        () => {
-          alert('Message successfully sent!')
-          window.location.reload(false)
-        },
-        () => {
-          alert('Failed to send the message, please try again')
-        }
-      )
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('failed')
+    }
   }
 
   return (
-    <>
-      <div className="container contact-page">
-        <div className="text-zone">
-          <h1>
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={['C', 'o', 'n', 't', 'a', 'c', 't', ' ', 'm', 'e']}
-              idx={15}
-            />
-          </h1>
-          <p>
-            I am interested in frontend or backend opportunities - especially on
-            react projects. However, if you have any other requests or
-            questions, don't hesitate to contact me using below form either.
-          </p>
-          <div className="contact-form">
-            <form onSubmit={sendEmail}>
-              <ul>
-                <li className="half">
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Name"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </li>
-                <li className="half">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </li>
-                <li>
-                  <input
-                    placeholder="Subject"
-                    type="text"
-                    name="subject"
-                    value={form.subject}
-                    onChange={handleChange}
-                    required
-                  />
-                </li>
-                <li>
-                  <textarea
-                    placeholder="Message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    required
-                  ></textarea>
-                </li>
-                <li>
-                  <button type="submit" className="flat-button">
-                    Submit
-                  </button>
-                </li>
-              </ul>
-            </form>
-          </div>
+    <main className="contact-page">
+      <header className="text-zone contact-intro">
+        <h1 aria-label="Contact me"><AnimatedLetters>Contact me</AnimatedLetters></h1>
+        <p>
+          I&rsquo;m interested in frontend and backend roles, especially projects
+          built with React. Have a role in mind or a question about my work?
+        </p>
+        <a className="contact-email" href={`mailto:${email}`}>
+          <FiMail /> {email}
+        </a>
+        <div className="contact-socials">
+          <a href="https://www.linkedin.com/in/ling-fung-chow-02645423a/">
+            <FaLinkedin /> LinkedIn <FiArrowUpRight />
+          </a>
+          <a href="https://github.com/danielclf6230">
+            <FaGithub /> GitHub <FiArrowUpRight />
+          </a>
         </div>
-        <div className="map-wrap">
-          <div className="info-map">
-            Daniel Chow,
-            <br />
-            Canada,
-            <br />
-            Calgary
-            <br />
-            <span>daniel@allenchow.com</span>
-          </div>
-          <MapContainer center={[51.04305141087725, -114.07205002774839]} zoom={15}>
-            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-            <Marker position={[51.04305141087725, -114.07205002774839]}>
-              <Popup>Daniel lives here</Popup>
-            </Marker>
-          </MapContainer>
+      </header>
+
+      <form
+        className="contact-form"
+        onSubmit={sendEmail}
+        onInput={() => setStatus('idle')}
+        aria-labelledby="message-title"
+      >
+        <h2 id="message-title">Send a message</h2>
+        <div className="contact-sender">
+          <label>
+            Name
+            <input name="name" autoComplete="name" placeholder="Your name" required readOnly={sending} />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required readOnly={sending} />
+          </label>
         </div>
-      </div>
-      <Loader type="pacman" />
-    </>
+        <label>
+          Subject
+          <input name="subject" placeholder="What would you like to discuss?" required readOnly={sending} />
+        </label>
+        <label>
+          Message
+          <textarea name="message" placeholder="Write your message here..." required readOnly={sending} />
+        </label>
+        <button className="portfolio-button primary" type="submit" disabled={sending}>
+          {sending ? 'Sending...' : 'Send message'} <FiSend />
+        </button>
+        <div role="status">
+          {status === 'sent' && 'Thanks for reaching out! Your message was sent.'}
+          {status === 'failed' && (
+            <>Your message couldn&rsquo;t be sent. Try again or email <a href={`mailto:${email}`}>{email}</a>.</>
+          )}
+        </div>
+      </form>
+
+      <section className="contact-location" aria-label="Location">
+        <h2><FiMapPin /> Calgary, Alberta, Canada</h2>
+        <MapContainer center={calgary} zoom={11} scrollWheelZoom={false}>
+          <TileLayer
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          />
+          <CircleMarker
+            center={calgary}
+            radius={8}
+            pathOptions={{ color: '#fff', fillColor: '#ffd700', fillOpacity: 1 }}
+          />
+        </MapContainer>
+      </section>
+    </main>
   )
 }
 

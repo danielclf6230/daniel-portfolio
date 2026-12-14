@@ -35,18 +35,8 @@
     min-height: calc(100vh - 4rem);
     position: absolute;
     inset: 2rem 0 2rem 0;
-    opacity: 0;
     z-index: 1;
     transform-style: preserve-3d;
-    animation: fadeIn 1s forwards;
-    animation-delay: 0.45s;
-}
-
-.container.about-page {
-    position: relative;
-    inset: auto;
-    min-height: calc(100vh - 4rem);
-    height: calc(100vh - 4rem);
 }
 
 .container.contact-page {
@@ -90,7 +80,7 @@
             }
 
             &::after {
-                content: '<h1/>';
+                content: '</h1>';
                 font-family: 'La Belle Aurore';
                 font-size: clamp(1rem, 0.9vw, 1.4rem);
                 line-height: 1;
@@ -116,11 +106,6 @@
         }
     }
 
-    .text-animate-hover {
-        &:hover {
-            color: antiquewhite;
-        }
-    }
 }
 
 .project-page {
@@ -140,11 +125,6 @@
         position: absolute;
         inset: 1.6rem 0;
         min-height: calc(100vh - 3.2rem);
-    }
-
-    .container.about-page {
-        min-height: calc(100vh - 3.2rem);
-        height: calc(100vh - 3.2rem);
     }
 
     .container.contact-page {
@@ -176,11 +156,6 @@
     .container {
         inset: 1.2rem 0;
         min-height: calc(100vh - 2.4rem);
-    }
-
-    .container.about-page {
-        min-height: calc(100vh - 2.4rem);
-        height: calc(100vh - 2.4rem);
     }
 
     .container.contact-page {

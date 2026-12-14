@@ -1,74 +1,38 @@
 import './index.scss'
-import { ReactComponent as WorkIcon } from './work.svg'
-import { ReactComponent as SchoolIcon } from './school.svg'
-import AnimatedLetters from '../AnimatedLetters'
-import { useEffect, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBriefcase,
+  faChevronDown,
+  faGraduationCap,
+} from '@fortawesome/free-solid-svg-icons'
 import timelineElements from './timelineElements'
 
-const TimeLine = () => {
-  const [letterClass, setLetterClass] = useState('text-animate')
-
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setLetterClass('text-animate-hover')
-    }, 3000)
-    return () => clearTimeout(timeoutId)
-  }, [])
-
-  return (
-    <div className="timeline-container">
-      <h1 className="timeline-title">
-        <AnimatedLetters
-          letterClass={letterClass}
-          strArray={['T', 'i', 'm', 'e', 'l', 'i', 'n', 'e']}
-          idx={15}
-        />
-      </h1>
-
-      <div className="timeline-list">
-        {timelineElements.map((element, index) => {
-          const isWorkIcon = element.icon === 'work'
-          const showButton = element.buttonText?.trim()
-          const Icon = isWorkIcon ? WorkIcon : SchoolIcon
-          const sideClass = index % 2 === 0 ? 'is-right' : 'is-left'
-
-          return (
-            <article
-              key={element.id}
-              className={`timeline-item ${isWorkIcon ? 'is-work' : 'is-school'} ${sideClass}`}
-            >
-              <div className="timeline-marker" aria-hidden="true">
-                <span className="timeline-icon">
-                  <Icon />
-                </span>
-              </div>
-
-              <div className="timeline-card">
-                <p className="timeline-date">{element.date}</p>
-                <h3 className="timeline-item-title">{element.title}</h3>
-                <h5 className="timeline-item-subtitle">{element.location}</h5>
-                <ul className="description">
-                  {element.description.map((desc, idx) => (
-                    <li key={idx}>{desc}</li>
-                  ))}
-                </ul>
-                {showButton && (
-                  <a
-                    className={`button ${isWorkIcon ? 'workButton' : 'schoolButton'}`}
-                    href="https://github.com/danielclf6230"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {element.buttonText}
-                  </a>
-                )}
-              </div>
-            </article>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
+const TimeLine = () => (
+  <section className="timeline" aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">Experience &amp; education</h2>
+    {timelineElements.map((entry, index) => (
+      <details key={entry.id} open={index === 0}>
+        <summary>
+          <span className="timeline-icon">
+            <FontAwesomeIcon
+              icon={entry.icon === 'work' ? faBriefcase : faGraduationCap}
+            />
+          </span>
+          <span>
+            <span className="timeline-date">{entry.date}</span>
+            <strong>{entry.title}</strong>
+            {entry.location}
+          </span>
+          <FontAwesomeIcon className="timeline-chevron" icon={faChevronDown} />
+        </summary>
+        <ul>
+          {entry.description.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+)
 
 export default TimeLine

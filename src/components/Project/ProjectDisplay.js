@@ -1,46 +1,50 @@
-import React from 'react'
+import AnimatedLetters from '../AnimatedLetters'
 import { FaGithub } from 'react-icons/fa'
-import { useParams } from 'react-router-dom'
+import TechStack from './TechStack'
+import { FiArrowLeft, FiShield } from 'react-icons/fi'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { projectList } from '../helpers/ProjectList'
-import ImageSlider from '../../components/helpers/ImageSlider'
+import ImageSlider from '../helpers/ImageSlider'
 import './ProjectDisplay.scss'
 
 const ProjectDisplay = () => {
   const { id } = useParams()
-  const project = projectList[id]
-
-  if (!project) {
-    return <div>Error: Project not found</div>
-  }
-
-  if (!Array.isArray(project.images)) {
-    return <div>Error: Project images is not an array</div>
-  }
-
-  const getGitHubLink = () => {
-    switch (id) {
-      case '0':
-        return 'https://github.com/danielclf6230/cinematch'
-      case '1':
-        return 'https://github.com/danielclf6230/cinematch'
-
-      default:
-        return 'https://github.com/danielclf6230'
-    }
-  }
+  const { state } = useLocation()
+  const project = projectList.find((item) => item.id === id)
 
   return (
-    <div className="project container">
-      <ImageSlider slides={project.images} />
-
-      <h1>{project.name}</h1>
-      <p>
-        <b>Skills:</b> {project.skills}
-      </p>
-      <a target="_blank" rel="noreferrer" href={getGitHubLink()}>
-        <FaGithub className="gitIcon" />
-      </a>
-    </div>
+    <main className="project-detail">
+      <Link className="portfolio-button" to={state?.listView ? '/project?view=list' : '/project'}>
+        <FiArrowLeft /> All projects
+      </Link>
+      {project ? (
+        <div className="project-detail-body">
+          <ImageSlider key={id} slides={project.images} name={project.name} />
+          <section className="project-story">
+            <span className="project-category">{project.section} / {project.category}</span>
+            <h1 aria-label={project.name}><AnimatedLetters>{project.name}</AnimatedLetters></h1>
+            <p className="project-lead">{project.lead}</p>
+            <p>{project.overview}</p>
+            <TechStack skills={project.skills} />
+            {project.section === 'Work' ? (
+              <p className="demo-note"><FiShield /> All screenshots use sample data.</p>
+            ) : (
+              <a
+                className="portfolio-button"
+                target="_blank"
+                rel="noreferrer"
+                href={project.repository || 'https://github.com/danielclf6230'}
+              >
+                <FaGithub />
+                {project.repository ? 'View repository' : 'My GitHub profile'}
+              </a>
+            )}
+          </section>
+        </div>
+      ) : (
+        <h1>Project not found</h1>
+      )}
+    </main>
   )
 }
 

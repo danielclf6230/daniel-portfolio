@@ -60,7 +60,7 @@
         font-size: clamp(1.2rem, 1vw, 1.5rem);
         font-family: 'Helvetica Neue', sans-serif;
         letter-spacing: 0.3rem;
-        animation: fadeIn 1s 1.8s backwards;
+        animation: fadeIn 450ms 950ms backwards;
     }
 
     .heading-close-tag {
@@ -72,39 +72,12 @@
         font-family: 'La Belle Aurore';
         opacity: 0.6;
         pointer-events: none;
-        animation: fadeIn 1s 1.7s backwards;
+        animation: fadeIn 450ms 950ms backwards;
     }
 
-    .flat-button {
-        color: #ffd700;
-        font-size: 15px;
-        font-weight: 400;
-        letter-spacing: 0.35rem;
-        font-family: 'Helvetica Neue', sans-serif;
-        text-decoration: none;
-        padding: 1.2rem 2rem;
-        border: 1px solid rgba(255, 215, 0, 0.65);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+    .portfolio-button {
         margin-top: 2rem;
-        border-radius: 999px;
-        background: rgba(255, 215, 0, 0.04);
-        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
-        animation: fadeIn 1s 1.8s backwards;
-        white-space: nowrap;
-        transition:
-            transform 0.2s ease,
-            background-color 0.2s ease,
-            color 0.2s ease,
-            box-shadow 0.2s ease;
-
-        &:hover {
-            background-color: #ffd700;
-            color: #0b2a3d;
-            transform: translateY(-2px);
-            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.24);
-        }
+        animation: fadeIn 450ms 950ms backwards;
     }
 }
 
@@ -308,5 +281,11 @@
 
     83% {
         transform: rotateX(90deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page h2, .home-page .heading-close-tag, .home-page .portfolio-button, .cubespinner {
+        animation: none;
     }
 }

@@ -1,31 +1,32 @@
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { FiArrowRight } from 'react-icons/fi'
 
-const ProjectItem = ({ image, name, id, skills }) => {
-  const navigate = useNavigate()
-
-  return (
-    <button
-      type="button"
-      className="projectItem"
-      onClick={() => {
-        navigate('/project/' + id)
-      }}
-      aria-label={`Open ${name} project`}
-    >
-      <div
-        style={{ backgroundImage: `url(${image})` }}
-        className="bgImage"
-      ></div>
-      <div className="projectCardOverlay"></div>
-      <div className="projectCardContent">
-        <span className="projectCardLabel">Featured Build</span>
-        <h2>{name}</h2>
-        <p>{skills}</p>
-        <span className="projectCardAction">View Case Study</span>
+const ProjectItem = ({ project, listView }) => (
+  <Link
+    className="project-card"
+    to={`/project/${project.id}`}
+    state={{ listView }}
+    aria-label={`View ${project.name} project`}
+  >
+    <div className="project-preview" style={{ background: project.background }}>
+      <div className="project-window">
+        <img src={project.image} alt="" />
       </div>
-    </button>
-  )
-}
+    </div>
+    <div className="project-info">
+      <span className="project-category">{project.category}</span>
+      <h3>{project.name}</h3>
+      <p>{project.summary}</p>
+      <ul>
+        {project.highlights.map((tool) => (
+          <li key={tool}>{tool}</li>
+        ))}
+      </ul>
+    </div>
+    <span className="portfolio-button project-action">
+      View project <FiArrowRight aria-hidden="true" />
+    </span>
+  </Link>
+)
 
 export default ProjectItem

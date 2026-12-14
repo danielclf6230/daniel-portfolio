@@ -1,28 +1,19 @@
-.text-animate {
-    display: inline-block;
-    position: relative;
-    z-index: 2;
-    opacity: 0;
-    animation: bounceIn 1s 1s;
-    animation-fill-mode: forwards;
-    min-width: 10px;
+.title-word {
+  white-space: nowrap;
 }
 
-.text-animate-hover {
-    min-width: 10px;
-    display: inline-block;
-    position: relative;
-    z-index: 2;
-    animation-fill-mode: both;
-
-    &:hover {
-        animation: rubberBand 1s;
-        color: #ffd700;
-    }
+.title-letter,
+.title-letter > span {
+  display: inline-block;
 }
 
-@for $i from 1 through 60 {
-    .text-animate._#{$i} {
-        animation-delay: #{$i / 10}s;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .title-letter {
+    animation: bounceIn 580ms calc(var(--order, 0) * 42ms) backwards;
+  }
+
+  .title-letter > span:hover {
+    animation: rubberBand 800ms;
+    color: antiquewhite;
+  }
 }

@@ -4,28 +4,23 @@ const timelineElements = [
     title: 'IT Support / HR Systems Developer',
     location: 'New Way Trucking Ltd.',
     description: [
-      'Built a full-stack HR web application from scratch using React, Node.js, and MySQL.',
-      'Designed and implemented the complete database schema to support user, task, and document management.',
-      'Developed Python tools to streamline internal HR processes and improve operational efficiency.',
-      'Configured firewall and security layers to safeguard internal systems and user data.',
-      'Provided comprehensive IT support for software and hardware troubleshooting and system maintenance.',
+      'Built the HR interface in React and the backend in Node.js.',
+      'Designed the MySQL schema for users, tasks, and documents.',
+      'Wrote Python tools to automate HR workflows, configured firewalls, and handled hardware and software support.',
     ],
-    date: 'Most Recent Experience',
+    date: 'Most recent role',
     icon: 'work',
   },
   {
     id: 1,
     title: 'IT Specialist',
-    location: 'Kognitive Sales Solutions, Calgary, Canada',
+    location: 'Kognitive Sales Solutions, Calgary',
     description: [
-      'Provided technical support to field personnel, troubleshooting company systems, hardware, and software issues.',
-      'Actioned and resolved tickets related to compliance requirements and field support requests using JIRA.',
-      'Wrote and executed SQL queries to retrieve or update data in company databases.',
-      'Utilized Power BI and Power Query for data visualization and analysis.',
-      'Collaborated with cross-functional teams to address compliance concerns and implement corrective actions.',
+      'Wrote SQL queries to retrieve and update records in company databases.',
+      'Analyzed and visualized data with Power Query and Power BI.',
+      'Troubleshot hardware and software for field staff and worked with other teams to resolve compliance tickets in Jira.',
     ],
-    buttonText: 'View Projects',
-    date: 'April 2024 – April 2025',
+    date: 'Apr 2024 \u2013 Apr 2025',
     icon: 'work',
   },
   {
@@ -34,9 +29,9 @@ const timelineElements = [
     location: 'Southern Alberta Institute of Technology, Calgary',
     description: [
       'Studied Java, JavaScript, SQL, PL/SQL, HTML, CSS, networking, and cybersecurity.',
-      'Self-learned additional technologies including React, Socket.io, and Python.',
+      'Learned React, Socket.IO, and Python independently.',
     ],
-    date: 'May 2022 – December 2023',
+    date: 'May 2022 \u2013 Dec 2023',
     icon: 'school',
   },
   {
@@ -44,14 +39,13 @@ const timelineElements = [
     title: 'IT Support Engineer',
     location: 'Hong Kong',
     description: [
-      'Provided end-user support for PC hardware, software, and operating systems.',
-      'Managed company website and performed user acceptance testing (UAT) with clients.',
-      'Administered network infrastructure including IP phone systems and firewall configurations.',
-      'Created and managed user accounts in Microsoft 365, Active Directory, and DHCP.',
+      'Maintained the company website and ran user acceptance tests with clients.',
+      'Supported desktop users and managed Microsoft 365 and Active Directory accounts.',
+      'Administered network services, including IP phones, firewalls, and DHCP.',
     ],
-    date: 'October 2019 – February 2022',
+    date: 'Oct 2019 \u2013 Feb 2022',
     icon: 'work',
   },
-];
+]
 
-export default timelineElements;
+export default timelineElements
