@@ -7,7 +7,7 @@
 
   h1 {
     color: white;
-    font: 700 clamp(4rem, 4.7vw, 7.2rem)/1.04 var(--display);
+    font: 700 clamp(2.9rem, 4vw, 6rem)/1.04 var(--display);
     margin: 3rem 0 3.2rem;
   }
 
@@ -170,7 +170,7 @@
     font: 700 2.3rem/1.1 var(--display);
 
     span {
-      font: 600 1.4rem/1.4 monospace;
+      font: 600 1.4rem/1.4 var(--code);
       color: var(--color-accent);
       white-space: nowrap;
     }

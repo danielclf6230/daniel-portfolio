@@ -14,7 +14,7 @@ export const Signature = () => {
       pad.setPointerCapture(event.pointerId)
       ctx.beginPath()
       ctx.moveTo(x, y)
-      ctx.strokeStyle = '#073b57'
+      ctx.strokeStyle = '#90f7dd'
       ctx.lineWidth = 5
       ctx.lineCap = 'round'
     } else if (!pad.hasPointerCapture(event.pointerId)) return

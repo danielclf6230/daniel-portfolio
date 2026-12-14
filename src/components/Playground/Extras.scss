@@ -1,0 +1,68 @@
+.extra-fields, .receipt-check {
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-bottom: 2rem;
+
+  label, textarea, .extra-output {
+    flex: 1 1 14rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  select, input, textarea {
+    display: block;
+    font: 500 16px var(--body);
+    color: white;
+    background: #052539;
+    border: 1px solid #567589;
+    border-radius: 9px;
+    padding: 1rem;
+    width: 100%;
+    min-height: 44px;
+    color-scheme: dark;
+  }
+
+  select, input { margin-top: 0.6rem; }
+  textarea { resize: vertical; font: 14px/1.7 var(--code); }
+}
+
+.extra-output {
+  background: #041f30;
+  border-radius: 1.4rem;
+  padding: 2rem;
+  margin: 0 0 2rem;
+  overflow-wrap: anywhere;
+  color: #b9d6e6;
+
+  strong {
+    display: block;
+    color: #88f7d6;
+    margin: 0.8rem 0;
+    font: 700 clamp(2rem, 2vw, 3rem) var(--body);
+  }
+}
+
+.run-list {
+  margin-bottom: 2rem;
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid #ffffff26;
+  }
+  span, time { font: 500 1.4rem var(--code); }
+  span { color: #90f7dd; min-width: 9rem; }
+  div:first-child span { color: var(--color-accent); }
+  time { margin-left: auto; }
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.8rem;
+  button { justify-content: flex-start; text-align: left; }
+  button:disabled { opacity: 1; cursor: default; }
+}

@@ -21,7 +21,9 @@
     min-height: 44px;
     text-decoration: none;
     color: #abc2ce;
-    font: 500 11px/1.2 var(--body);
+    font: 600 11px/1.2 var(--body);
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
 
     svg { font-size: 20px; }
     &:hover, &:focus-visible { color: #90f7dd; background: #ffffff09; }
@@ -38,6 +40,6 @@
     > div, > a { display: none; }
   }
   @media (max-width: 768px) {
-    a { font-size: 10px; }
+    a { font-size: 9px; letter-spacing: 0; }
   }
 }

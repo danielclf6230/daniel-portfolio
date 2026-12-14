@@ -4,15 +4,21 @@ import { FiActivity, FiArrowRight, FiDroplet, FiEdit3, FiFileText, FiMap, FiRota
 import AnimatedLetters from '../AnimatedLetters'
 import { Fuel, Invoice, Dashboard } from './Fleet'
 import { Signature, Permissions, Itinerary } from './Tools'
+import { FiClock, FiCheckSquare, FiDollarSign, FiClipboard } from 'react-icons/fi'
+import { Scheduler, Training, Receipt, Currency } from './Extras'
 import './index.scss'
 
 const demos = [
+  ['scheduler', 'Task scheduler', FiClock, Scheduler, 'agent-team', 'Agent Team'],
   ['fuel', 'Fuel calculator', FiDroplet, Fuel, 'fuellink', 'FuelLink'],
   ['invoice', 'Invoice generator', FiFileText, Invoice, 'fuellink', 'FuelLink'],
   ['dashboard', 'Fleet dashboard', FiActivity, Dashboard, 'fuellink', 'FuelLink'],
   ['signature', 'Signature pad', FiEdit3, Signature, 'hr-portal', 'HR Portal'],
   ['permissions', 'Role permissions', FiUsers, Permissions, 'hr-portal', 'HR Portal'],
+  ['training', 'Training quiz', FiCheckSquare, Training, 'hr-portal', 'HR Portal'],
   ['itinerary', 'Trip itinerary', FiMap, Itinerary, 'trip-tools', 'Trip Tools'],
+  ['receipt', 'Receipt reader', FiClipboard, Receipt, 'trip-tools', 'Trip Tools'],
+  ['currency', 'Currency converter', FiDollarSign, Currency, 'trip-tools', 'Trip Tools'],
 ]
 
 const Playground = () => {
@@ -28,7 +34,7 @@ const Playground = () => {
       <header className="section-heading">
         <div>
           <h1 aria-label="Playground"><AnimatedLetters>Playground</AnimatedLetters></h1>
-          <p>Try six browser demos with sample data.</p>
+          <p>Try {demos.length} interactive demos. All data stays in this tab.</p>
         </div>
       </header>
       <div className="demo-layout">

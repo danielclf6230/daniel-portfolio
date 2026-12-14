@@ -15,8 +15,8 @@
 
   nav {
     display: grid;
-    gap: 1rem;
-    button { justify-content: flex-start; min-height: 54px; }
+    gap: clamp(4px, 0.85vh, 9px);
+    button { justify-content: flex-start; min-height: clamp(40px, 5.5vh, 52px); padding-block: 0.6rem; }
   }
 
   button[aria-pressed='true'] {
@@ -68,7 +68,7 @@
     cursor: text;
   }
 
-  canvas { display: block; max-height: 26vh; background: #f7fcff; border-radius: 12px; width: min(100%, 85vh); touch-action: none; cursor: crosshair; margin-bottom: 1rem; }
+  canvas { display: block; max-height: 26vh; width: min(100%, 85vh); touch-action: none; cursor: crosshair; margin-bottom: 1rem; }
   ol { padding: 0; }
   li, .demo-toggle {
     padding: 1.2rem 0;
@@ -108,11 +108,28 @@
   span { width: 80%; background: linear-gradient(#70f3d2, #188cab); border-radius: 6px; }
 }
 
+.demo-invoice, .demo-panel canvas {
+  border-radius: 1.6rem;
+}
+
+@media screen {
+  .demo-invoice, .demo-panel canvas {
+    background: linear-gradient(145deg, #ffffff0d, #051f3273);
+    box-shadow: inset 0 0 0 1px #ace4ff40, var(--shadow-soft);
+    backdrop-filter: blur(18px);
+    color: #d4e8f3;
+  }
+
+  .demo-invoice {
+    small { font-family: var(--code); color: #a4c7da; }
+    h3 { color: white; }
+    strong { color: #90f7dd; }
+    hr { border: 0; border-top: 1px solid #ace4ff40; }
+  }
+}
+
 .demo-invoice {
-  background: white;
-  color: #123149;
   margin: 2rem 0;
-  border-radius: 1rem;
   padding: 2rem;
   overflow-wrap: anywhere;
   h3 { font-size: 2.4rem; margin: 1rem 0; }
@@ -134,13 +151,6 @@
 }
 
 @media (min-width: 901px) and (max-height: 740px) {
-  .playground {
-    padding-block: 3rem 1.6rem;
-    .section-heading { margin-bottom: 1.4rem; }
-    .section-heading h1 { font-size: 4.6rem; }
-    .section-heading h1 + p { margin-top: 2.5rem; }
-    nav button { min-height: 46px; }
-  }
   .demo-invoice-panel .demo-invoice { padding-block: 0.8rem; margin-block: 1rem; }
 }
 
@@ -184,5 +194,26 @@
 }
 
 @media print {
+  .demo-invoice { color: #123149; background: white; }
   .playground .demo-layout, .demo-panel { display: block; padding: 0; background: white; box-shadow: none; }
+}
+
+@media screen and (min-width: 901px) and (max-height: 860px) {
+  .playground {
+    padding-block: 3rem 1.6rem;
+    .section-heading { margin-bottom: 1.5rem; }
+    .section-heading h1 { font-size: 4.5rem; }
+    .section-heading h1 + p { margin-top: 2.5rem; }
+    .demo-panel { padding: 1.6rem; }
+    .demo-invoice-panel label, .extra-fields label { margin-block: 0; }
+    .demo-panel > p { margin: 1rem 0 1.4rem; }
+    .demo-panel label { margin-block: 0.7rem; }
+    .demo-chart { height: 20vh; }
+    .demo-metrics { margin-top: 1.4rem; }
+    .demo-metrics div { padding: 1rem; }
+    .demo-metrics strong { font-size: 2rem; }
+    .run-list { margin-bottom: 1rem; }
+    .run-list div { padding-block: 0.8rem; }
+    .extra-fields { margin-bottom: 0.8rem; }
+  }
 }

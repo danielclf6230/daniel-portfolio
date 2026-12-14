@@ -23,7 +23,7 @@ const About = () => {
         <h1 aria-label="About me">
           <AnimatedLetters>About me</AnimatedLetters>
         </h1>
-        <h2>Full Stack Developer<span>.</span></h2>
+        <h2>Full Stack <span>Developer.</span></h2>
         <p>
           I’m Daniel Chow. My background in IT support shapes how I build
           software. At New Way Trucking, I built an HR application that lets
