@@ -1,0 +1,56 @@
+{
+  "intro": "Full-stack Web Developer and IT Support Specialist with hands-on experience building internal web applications and providing end-user, hardware, software, network, and system support. Skilled in React, Vite, Node.js, JavaScript, Python, SQL/MySQL, Power BI, Microsoft 365, Active Directory, DHCP, firewall configuration, and troubleshooting. Experienced in database design, API development, workflow automation, user support, and maintaining secure, reliable IT operations.",
+  "jobs": [
+    {
+      "title": "IT Specialist",
+      "company": "New Way Trucking Ltd.",
+      "dates": "Jun 2025 - Present",
+      "details": [
+        "Built a full-stack HR web application using React, Node.js, and MySQL.",
+        "Designed MySQL database schema for users, tasks, documents, and permissions.",
+        "Developed Python tools to automate HR workflows and improve operational efficiency.",
+        "Configured firewall and security controls to safeguard internal systems and user data.",
+        "Provided IT support for software, hardware, network, and system maintenance."
+      ]
+    },
+    {
+      "title": "Compliance and Field Technical Support Specialist",
+      "company": "Kognitive Sales Solutions",
+      "dates": "Apr 2024 - Jun 2025",
+      "details": [
+        "Provide technical support to field personnel, troubleshooting company systems, hardware, and software issues.",
+        "Action and resolve tickets related to compliance requirements and field support requests using JIRA.",
+        "Write and execute SQL queries to retrieve or update data in company databases.",
+        "Utilize Power BI and Power Query for data visualization and analysis.",
+        "Collaborate with cross-functional teams to address compliance concerns and implement corrective actions."
+      ]
+    },
+    {
+      "title": "IT Support Engineer",
+      "company": "ONC Lawyers",
+      "dates": "Oct 2019 - Feb 2022",
+      "details": [
+        "Delivered technical support for PC operating systems, hardware, and software applications.",
+        "Managed the company website and conducted user acceptance testing (UAT) with clients.",
+        "Administered network infrastructure, including IP phone and firewall configuration.",
+        "Managed user access and permissions in Active Directory and DHCP.",
+        "Handled user account creation and modifications in Microsoft 365."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "IT - Software Development Diploma \u2013 SAIT (GPA: 3.96)",
+      "dates": "2022 - 2023"
+    },
+    {
+      "degree": "Bachelor of BA in Human Resource Management - The Open University of Hong Kong",
+      "dates": "2018 - 2019"
+    },
+    {
+      "degree": "Associate Degree in Business - Hong Kong Community College",
+      "dates": "2016 - 2018"
+    }
+  ],
+  "skills": "Full-Stack Web Development, React.js, Vite, Node.js, JavaScript, HTML, CSS, Python, Java, REST APIs, SQL, MySQL, Power BI, Power Query, Microsoft 365, Active Directory, DHCP, Firewall, Networking, Windows 10/11, macOS, JIRA, IT Support, Hardware/Software Troubleshooting"
+}

@@ -1,76 +1,32 @@
 import { Link, NavLink } from 'react-router-dom'
+import { FiHome, FiUser, FiLayers, FiBriefcase, FiPlayCircle, FiFileText, FiMail } from 'react-icons/fi'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import logo from '../../assets/images/logo-d.png'
 import './index.scss'
-import LogoD from '../../assets/images/logo-d.png'
-import LogoSubtitle from '../../assets/images/logo_sub.png'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faEnvelope,
-  faEye,
-  faHome,
-  faUser,
-} from '@fortawesome/free-solid-svg-icons'
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
+
+const links = [
+  ['/', 'Home', FiHome],
+  ['/about', 'About', FiUser],
+  ['/skills', 'Skills', FiLayers],
+  ['/project', 'Projects', FiBriefcase],
+  ['/playground', 'Playground', FiPlayCircle],
+  ['/resume', 'Resume', FiFileText],
+  ['/contact', 'Contact', FiMail],
+]
 
 const Sidebar = () => (
-  <div className="nav-bar">
-    <Link className="logo" to="/">
-      <img src={LogoD} alt="logo" />
-      <img className="sub-logo" src={LogoSubtitle} alt="daniel" />
-    </Link>
-    <nav>
-      <NavLink exact="true" activeclassname="active" to="/">
-        <FontAwesomeIcon icon={faHome} color="#4d4d4e" />
-      </NavLink>
-
-      <NavLink
-        exact="true"
-        activeclassname="active"
-        className="about-link"
-        to="/about"
-      >
-        <FontAwesomeIcon icon={faUser} color="#4d4d4e" />
-      </NavLink>
-
-      <NavLink
-        exact="true"
-        activeclassname="active"
-        className="project-link"
-        to="/project"
-      >
-        <FontAwesomeIcon icon={faEye} color="#4d4d4e" />
-      </NavLink>
-
-      <NavLink
-        exact="true"
-        activeclassname="active"
-        className="contact-link"
-        to="/contact"
-      >
-        <FontAwesomeIcon icon={faEnvelope} color="#4d4d4e" />
-      </NavLink>
+  <aside className="nav-bar">
+    <Link to="/" aria-label="Daniel Chow"><img src={logo} alt="" /></Link>
+    <nav aria-label="Portfolio">
+      {links.map(([to, label, Icon]) => (
+        <NavLink key={to} to={to}><Icon />{label}</NavLink>
+      ))}
     </nav>
-
-    <ul>
-      <li>
-        <a
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.linkedin.com/in/ling-fung-chow-02645423a/"
-        >
-          <FontAwesomeIcon icon={faLinkedin} color="#4d4d4e" />
-        </a>
-      </li>
-      <li>
-        <a
-          target="_blank"
-          rel="noreferrer"
-          href="https://github.com/danielclf6230"
-        >
-          <FontAwesomeIcon icon={faGithub} color="#4d4d4e" />
-        </a>
-      </li>
-    </ul>
-  </div>
+    <div>
+      <a href="https://www.linkedin.com/in/ling-fung-chow-02645423a/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin /></a>
+      <a href="https://github.com/danielclf6230" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
+    </div>
+  </aside>
 )
 
 export default Sidebar

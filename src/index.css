@@ -1,5 +1,5 @@
 :root {
-  --sidebar-width: 7.2rem;
+  --sidebar-width: 8.4rem;
   --color-bg: #022c43;
   --color-bg-soft: #0b3a57;
   --color-panel: rgba(255, 255, 255, 0.05);
@@ -31,7 +31,7 @@ body,
 
 body {
   margin: 0;
-  font: 300 1.4rem/1.5 'Helvetica Neue', sans-serif;
+  font: 400 1.4rem/1.5 var(--body);
   color: var(--color-text);
   background:
     radial-gradient(circle at top right, rgba(6, 214, 160, 0.08), transparent 26%),
@@ -60,7 +60,7 @@ textarea {
 
 @media screen and (max-width: 768px) {
   :root {
-    --sidebar-width: 6.4rem;
+    --sidebar-width: 64px;
   }
 
   html {

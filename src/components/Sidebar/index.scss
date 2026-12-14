@@ -1,157 +1,43 @@
 .nav-bar {
-    background: rgba(9, 22, 30, 0.88);
-    width: var(--sidebar-width);
-    height: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 3;
-    min-height: 500px;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(14px);
-    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.18);
+  background: #091820;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  overflow: auto;
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-right: 1px solid #ffffff12;
 
-    .logo {
-        display: block;
-        padding: 1.2rem 0 1rem;
+  img { width: 32px; }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    text-decoration: none;
+    color: #abc2ce;
+    font: 500 11px/1.2 var(--body);
 
-        img {
-            display: block;
-            margin: 0.8rem auto;
-            width: 2.8rem;
-            height: auto;
-
-            &.sub-logo {
-                width: 5.2rem;
-            }
-        }
+    svg { font-size: 20px; }
+    &:hover, &:focus-visible { color: #90f7dd; background: #ffffff09; }
+    &.active {
+      background: #ffd7000c;
+      color: var(--color-accent);
+      box-shadow: inset 3px 0 var(--color-accent);
     }
+  }
 
-    nav {
-        display: block;
-        text-align: center;
-        position: absolute;
-        height: 22rem;
-        top: 50%;
-        margin-top: -11rem;
-        width: 100%;
-
-        a {
-            font-size: 2.1rem;
-            color: #4d4d4e;
-            display: block;
-            line-height: 5.2rem;
-            position: relative;
-            text-decoration: none;
-            transition: color 0.2s ease;
-
-            i {
-                transition: all 0.3s ease-out;
-            }
-
-            &:hover {
-                color: #ffd700;
-
-                svg {
-                    opacity: 0;
-                }
-
-                &:after {
-                    opacity: 1;
-                }
-            }
-
-            &:after {
-                content: '';
-                font-size: 0.9rem;
-                letter-spacing: 0.18rem;
-                position: absolute;
-                bottom: 0;
-                display: block;
-                width: 100%;
-                text-align: center;
-                opacity: 0;
-                transition: all 0.3s ease-out;
-            }
-
-            &:first-child {
-                &::after {
-                    content: 'HOME';
-                }
-            }
-        }
-
-        a.about-link {
-            &:after {
-                content: 'ABOUT';
-            }
-        }
-
-
-        a.contact-link {
-            &:after {
-                content: 'CONTACT';
-            }
-        }
-
-        a.project-link {
-            &:after {
-                content: 'PROJECT';
-            }
-        }
-
-        a.active {
-            svg {
-                color: #ffd700;
-            }
-        }
-    }
-
-
-    ul {
-        position: absolute;
-        bottom: 2rem;
-        width: 100%;
-        display: block;
-        padding: 0;
-        list-style: none;
-        text-align: center;
-        margin: 0;
-
-        li {
-            a {
-                padding: 0.8rem 0;
-                display: block;
-                font-size: 1.5rem;
-                line-height: 1.6rem;
-                transition: transform 0.2s ease;
-
-                &:hover svg {
-                    color: #ffd700;
-
-                    svg {
-                        opacity: 0;
-                    }
-
-                    &:after {
-                        opacity: 1;
-                    }
-                }
-
-                &:hover {
-                    transform: translateY(-1px);
-                }
-            }
-        }
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .nav-bar {
-        min-height: 100vh;
-    }
-
-    .nav-bar nav a {
-        line-height: 4.8rem;
-    }
+  nav a { min-height: clamp(54px, 8.4vh, 76px); }
+  @media (max-height: 580px) {
+    padding: 0;
+    > div, > a { display: none; }
+  }
+  @media (max-width: 768px) {
+    a { font-size: 10px; }
+  }
 }

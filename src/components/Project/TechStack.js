@@ -1,13 +1,22 @@
 import {
-  SiAdobexd, SiBootstrap, SiChartdotjs, SiCss3, SiExpress, SiHtml5,
+  SiPython, SiFlask, SiAdobexd, SiBootstrap, SiChartdotjs, SiCss3, SiExpress, SiHtml5,
   SiJavascript, SiMysql, SiNodedotjs, SiReact, SiSocketdotio,
   SiSpringboot, SiTauri, SiVite,
 } from 'react-icons/si'
 import {
-  FiClock, FiCode, FiEdit3, FiFileText, FiFilter, FiGrid, FiMove, FiServer,
+  FiCpu, FiMic, FiCamera, FiTerminal, FiClock, FiCode, FiEdit3, FiFileText, FiFilter, FiGrid, FiMove, FiServer,
 } from 'react-icons/fi'
 
-const icons = {
+export const icons = {
+  Python: SiPython,
+  Flask: SiFlask,
+  Playwright: FiTerminal,
+  pandas: FiGrid,
+  openpyxl: FiGrid,
+  Ollama: FiCpu,
+  Qwen3: FiCpu,
+  'Tesseract OCR': FiCamera,
+  'Speech recognition': FiMic,
   React: SiReact,
   Vite: SiVite,
   'Node.js': SiNodedotjs,

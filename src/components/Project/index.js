@@ -42,7 +42,7 @@ const Project = () => {
             className={isList ? 'project-list compact' : 'project-list'}
             style={{
               '--columns': Math.min(4, projects.length),
-              '--tablet-columns': projects.length === 3 ? 3 : 2,
+
             }}
           >
             {projects.map((project) => (

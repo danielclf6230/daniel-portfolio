@@ -1,3 +1,5 @@
+import agentTeam from '../../assets/images/work/agent-team.jpg'
+import agentSchedule from '../../assets/images/work/agent-schedule.jpg'
 import home from '../../assets/images/work/home.jpg'
 import train from '../../assets/images/work/train.jpg'
 import sign from '../../assets/images/work/sign.jpg'
@@ -21,13 +23,13 @@ export const workProjects = [
     name: 'HR Portal',
     lead: 'I built HR Portal to guide employees through onboarding.',
     overview:
-      'Employees can finish a course and sign a checklist in the same place. HR staff can then review the submission, check training records and decide who can edit them.',
+      'Employees can finish a course and sign a checklist in the same place. HR staff can then review the submission, check training records and decide who can edit them. The HR assistant uses a local language model to answer staff questions.',
     category: 'Human resources',
     image: home,
     summary:
       'Employees complete training and sign tasks. HR teams review submissions, set permissions and run reports.',
     highlights: ['React', 'Express', 'MySQL'],
-    skills: ['React', 'Bootstrap', 'Node.js', 'Express', 'MySQL', 'React Signature Canvas', 'Chart.js'],
+    skills: ['React', 'Bootstrap', 'Node.js', 'Express', 'MySQL', 'React Signature Canvas', 'Chart.js', 'Ollama', 'Qwen3'],
     background: 'linear-gradient(135deg, #93e3da, #239999)',
     images: [
       {
@@ -118,13 +120,13 @@ export const workProjects = [
     name: 'Trip Tools',
     lead: 'I built Trip Tools so a group can plan a trip together.',
     overview:
-      'Travellers can drag stops into a new order, convert local prices and see how much of their shopping budget remains.',
+      'Travellers can drag stops into a new order, convert local prices and see how much of their shopping budget remains. Translation tools accept text from photos and voice input.',
     category: 'Travel planning',
     image: trip,
     summary:
       'Build a shared itinerary, reorder stops and track purchases against a travel budget.',
     highlights: ['React', 'Tauri', 'Express'],
-    skills: ['React', 'Vite', 'Tauri', 'dnd kit', 'Node.js', 'Express', 'MySQL'],
+    skills: ['React', 'Vite', 'Tauri', 'dnd kit', 'Node.js', 'Express', 'MySQL', 'Tesseract OCR', 'Speech recognition'],
     background: 'linear-gradient(135deg, #ffdaab, #ef9279)',
     images: [
       {
@@ -141,6 +143,31 @@ export const workProjects = [
         url: tripExchange,
         title: 'Currency converter',
         caption: 'Enter an amount to see its value in another currency.',
+      },
+    ],
+  },
+  {
+    id: 'agent-team',
+    name: 'Agent Team',
+    category: 'Workflow automation',
+    image: agentTeam,
+    lead: 'I built a visual dashboard for running recurring Python jobs.',
+    overview:
+      'Each agent has a role and a set of tasks. Operators can schedule imports and reports, follow jobs in the queue and check when a run finished.',
+    summary: 'Assign Python jobs to agents, schedule recurring reports and monitor the task queue.',
+    highlights: ['Python', 'Flask', 'Playwright'],
+    skills: ['Python', 'Flask', 'JavaScript', 'Playwright', 'pandas', 'openpyxl'],
+    background: 'linear-gradient(135deg, #cecaff, #877bd1)',
+    images: [
+      {
+        url: agentTeam,
+        title: 'Operations dashboard',
+        caption: 'The office view shows agents alongside the task queue and recent run times.',
+      },
+      {
+        url: agentSchedule,
+        title: 'Task scheduler',
+        caption: 'Review recurring jobs and set a run time for each agent.',
       },
     ],
   },

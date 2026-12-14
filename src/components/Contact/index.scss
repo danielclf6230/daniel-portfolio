@@ -79,7 +79,7 @@
 
   h2 {
     margin: 0;
-    font: 400 3.2rem/1.1 'Coolvetica', sans-serif;
+    font: 700 3.2rem/1.1 var(--display);
     color: white;
   }
 
@@ -97,7 +97,7 @@
     padding: 1.3rem 1.5rem;
     background: #052539;
     color: white;
-    font: 400 16px/1.4 'Helvetica Neue', sans-serif;
+    font: 400 16px/1.4 var(--body);
     border: 1px solid #406179;
     border-radius: 1rem;
 

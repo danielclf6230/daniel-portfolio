@@ -1,3 +1,5 @@
+import { DownloadResume } from '../Resume'
+import { workProjects } from '../helpers/WorkProjects'
 import { FiArrowRight } from 'react-icons/fi'
 import LogoTitle from '../../assets/images/logo-d.png'
 import { Link } from 'react-router-dom'
@@ -15,7 +17,8 @@ import {
 
 const Home = () => {
   return (
-    <div className="container home-page">
+    <main className="home-page">
+      <div className="home-hero">
       <div className="text-zone">
         <h1 aria-label="Hi, I'm Daniel, Full Stack Developer.">
           <AnimatedLetters>Hi,</AnimatedLetters>
@@ -32,11 +35,13 @@ const Home = () => {
             <AnimatedLetters start={21}>Developer.</AnimatedLetters>
           </span>
         </h1>
-        <h2>Full Stack Developer / Java / JavaScript</h2>
-        <span className="heading-close-tag">{'</h1>'}</span>
-        <Link to="/contact" className="portfolio-button primary">
-          Contact me <FiArrowRight />
-        </Link>
+        <h2>I build tools for onboarding, fleet billing and travel planning with React, Node.js and MySQL.</h2>
+        <div className="action-row">
+          <Link to="/project" className="portfolio-button primary">
+            View my work <FiArrowRight />
+          </Link>
+          <DownloadResume />
+        </div>
       </div>
 
       <div className="stage-cube-cont">
@@ -61,7 +66,23 @@ const Home = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+      <section className="home-featured">
+        <div className="section-heading">
+          <h2>Selected work</h2>
+          <Link to="/playground">Try the demos <FiArrowRight /></Link>
+        </div>
+        <div className="home-previews">
+          {workProjects.map(({ id, image, name, category }) => (
+            <Link key={id} to={'/project/' + id}>
+              <img src={image} alt="" />
+              <div><small>{category}</small>{name}</div>
+              <FiArrowRight />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
   )
 }
 

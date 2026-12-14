@@ -8,7 +8,7 @@
   max-width: 160rem;
   margin: auto;
   min-height: 100%;
-  padding: 6rem 5vw;
+  padding: clamp(3rem, 5vh, 6rem) 5vw;
 
   .text-zone {
     position: static;
@@ -19,7 +19,7 @@
     h2 {
       margin: 3.6rem 0 1.2rem;
       color: #fff;
-      font: 400 clamp(2.6rem, 2.3vw, 3.6rem)/1.15 'Coolvetica', sans-serif;
+      font: 700 clamp(2.6rem, 2.3vw, 3.6rem)/1.15 var(--display);
 
       span {
         color: var(--color-accent-2);

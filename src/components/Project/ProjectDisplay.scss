@@ -7,14 +7,14 @@
 
   h1 {
     color: white;
-    font: 400 clamp(4rem, 4.7vw, 7.2rem)/1.04 'Coolvetica', sans-serif;
-    margin: 1.4rem 0 2.2rem;
+    font: 700 clamp(4rem, 4.7vw, 7.2rem)/1.04 var(--display);
+    margin: 3rem 0 3.2rem;
   }
 
   p {
     color: #bdd4e3;
     margin: 0;
-    font: 400 max(16px, 1.65rem)/1.65 'Segoe UI', Arial, sans-serif;
+    font: 400 max(16px, 1.65rem)/1.65 var(--body);
   }
 }
 
@@ -167,7 +167,7 @@
     align-items: center;
     gap: 1.2rem;
     color: white;
-    font: 400 2.3rem/1.1 'Coolvetica', sans-serif;
+    font: 700 2.3rem/1.1 var(--display);
 
     span {
       font: 600 1.4rem/1.4 monospace;

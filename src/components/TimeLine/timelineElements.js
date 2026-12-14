@@ -1,31 +1,31 @@
 const timelineElements = [
   {
     id: 4,
-    title: 'IT Support / HR Systems Developer',
+    title: 'IT Specialist',
     location: 'New Way Trucking Ltd.',
     description: [
       'Built the HR interface in React and the backend in Node.js.',
       'Designed the MySQL schema for users, tasks, and documents.',
       'Wrote Python tools to automate HR workflows, configured firewalls, and handled hardware and software support.',
     ],
-    date: 'Most recent role',
+    date: 'Jun 2025 \u2013 Present',
     icon: 'work',
   },
   {
     id: 1,
-    title: 'IT Specialist',
+    title: 'Compliance and Field Technical Support Specialist',
     location: 'Kognitive Sales Solutions, Calgary',
     description: [
       'Wrote SQL queries to retrieve and update records in company databases.',
       'Analyzed and visualized data with Power Query and Power BI.',
       'Troubleshot hardware and software for field staff and worked with other teams to resolve compliance tickets in Jira.',
     ],
-    date: 'Apr 2024 \u2013 Apr 2025',
+    date: 'Apr 2024 \u2013 Jun 2025',
     icon: 'work',
   },
   {
     id: 2,
-    title: 'Diploma in Information Technology',
+    title: 'IT - Software Development Diploma (GPA 3.96)',
     location: 'Southern Alberta Institute of Technology, Calgary',
     description: [
       'Studied Java, JavaScript, SQL, PL/SQL, HTML, CSS, networking, and cybersecurity.',
@@ -37,7 +37,7 @@ const timelineElements = [
   {
     id: 3,
     title: 'IT Support Engineer',
-    location: 'Hong Kong',
+    location: 'ONC Lawyers, Hong Kong',
     description: [
       'Maintained the company website and ran user acceptance tests with clients.',
       'Supported desktop users and managed Microsoft 365 and Active Directory accounts.',
@@ -45,6 +45,22 @@ const timelineElements = [
     ],
     date: 'Oct 2019 \u2013 Feb 2022',
     icon: 'work',
+  },
+  {
+    id: 5,
+    title: 'Bachelor of Business Administration in Human Resource Management',
+    location: 'The Open University of Hong Kong',
+    description: [],
+    date: '2018 \u2013 2019',
+    icon: 'school',
+  },
+  {
+    id: 6,
+    title: 'Associate Degree in Business',
+    location: 'Hong Kong Community College',
+    description: [],
+    date: '2016 \u2013 2018',
+    icon: 'school',
   },
 ]
 

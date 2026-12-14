@@ -1,28 +1,30 @@
 .timeline {
-  --marker: 4rem;
-  --indent: calc(var(--marker) + 1.8rem);
-  padding: clamp(2rem, 2.4vw, 4rem);
+  --marker: 3.5rem;
+  --indent: calc(var(--marker) + 1.4rem);
+  --row-padding: clamp(0.6rem, 3vh - 1.2rem, 1.4rem);
+  padding: clamp(1.8rem, 3vh, 3rem);
   border: 1px solid var(--color-panel-border);
   border-radius: 2.4rem;
   background:
     radial-gradient(circle at top right, rgba(6, 214, 160, 0.12), transparent 55%),
     var(--color-panel);
   box-shadow: var(--shadow-soft);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
 
   h2 {
     margin: 0 0 1rem;
     color: var(--color-accent);
-    font: 400 clamp(2.6rem, 2.2vw, 3.4rem)/1.15 'Coolvetica', sans-serif;
+    font: 700 clamp(2.6rem, 2.2vw, 3.4rem)/1.15 var(--display);
   }
 
-  details {
+  .timeline-entry {
     position: relative;
 
     &:not(:last-child)::before {
       content: '';
       position: absolute;
-      top: 4rem;
+      top: calc(var(--row-padding) + var(--marker) / 2);
       left: calc(var(--marker) / 2);
       height: 100%;
       width: 1px;
@@ -31,13 +33,18 @@
     }
   }
 
-  summary {
+  .timeline-row {
     display: grid;
-    grid-template-columns: var(--indent) 1fr auto;
-    padding: 2rem 0;
-    cursor: pointer;
+    grid-template-columns: var(--indent) minmax(0, 1fr) auto;
+    padding: var(--row-padding) 0;
+    overflow-wrap: anywhere;
     list-style: none;
     color: var(--color-text-muted);
+
+  }
+
+  summary {
+    cursor: pointer;
 
     &::-webkit-details-marker {
       display: none;
@@ -55,14 +62,14 @@
 
   strong {
     display: block;
-    margin: 0.4rem 0;
+    margin: 0.25rem 0;
     color: #fff;
-    font-size: clamp(1.8rem, 1.35vw, 2.2rem);
+    font-size: clamp(1.7rem, 2.3vh, 2rem);
     line-height: 1.25;
   }
 
   ul {
-    margin: -0.8rem 0 0 var(--indent);
+    margin: 0 0 0 var(--indent);
     padding: 0 0 2rem 1.6rem;
     line-height: 1.55;
   }
@@ -75,7 +82,7 @@
     color: var(--color-accent-2);
   }
 
-  details:last-child summary {
+  .timeline-entry:last-child .timeline-row {
     padding-bottom: 0;
   }
 

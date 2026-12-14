@@ -9,6 +9,30 @@
     overscroll-behavior-y: contain;
 }
 
+.page h1 {
+    position: relative;
+
+    &::before, &::after {
+        position: absolute;
+        left: -0.6rem;
+        font: 400 clamp(1.2rem, 1vw, 1.5rem)/1 'La Belle Aurore', cursive;
+        letter-spacing: normal;
+        color: var(--color-accent);
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    &::before {
+        content: '<h1>';
+        bottom: calc(100% + 0.3rem);
+    }
+
+    &::after {
+        content: '</h1>';
+        top: calc(100% + 0.6rem);
+    }
+}
+
 .top-tags {
     bottom: auto;
     top: 2rem;
@@ -59,42 +83,21 @@
 
         h1 {
             font-size: clamp(4rem, 4.2vw, 5.8rem);
-            font-family: 'Coolvetica';
-            color: var(--color-accent);
-            font-weight: 400;
+            font-family: var(--display);
+        color: var(--color-accent);
+            font-weight: 700;
             margin-top: 0;
             position: relative;
             margin-bottom: 3rem;
             margin-left: 0.8rem;
             line-height: 0.95;
 
-            &::before {
-                content: '<h1>';
-                font-family: 'La Belle Aurore';
-                font-size: clamp(1rem, 0.9vw, 1.4rem);
-                position: absolute;
-                margin-top: -1rem;
-                left: -0.8rem;
-                opacity: 0.6;
-                line-height: 1;
-            }
-
-            &::after {
-                content: '</h1>';
-                font-family: 'La Belle Aurore';
-                font-size: clamp(1rem, 0.9vw, 1.4rem);
-                line-height: 1;
-                position: absolute;
-                left: -0.8rem;
-                bottom: -2.1rem;
-                opacity: 0.6;
-            }
         }
 
         p {
             font-size: clamp(1.2rem, 0.85vw, 1.45rem);
             color: var(--color-text-muted);
-            font-family: 'Helvetica Neue', sans-serif;
+            font-family: var(--body);
             font-weight: 300;
             min-width: 0;
             line-height: 1.6;
