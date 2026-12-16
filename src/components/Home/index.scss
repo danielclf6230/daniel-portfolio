@@ -276,6 +276,11 @@
   h2 { font: 700 3rem var(--display); margin: 0; }
   a { display: flex; gap: 1rem; align-items: center; color: #90f7dd; text-decoration: none; font-size: 1.6rem; }
   .section-heading { margin-bottom: 2rem; }
+  .section-heading > a { margin-left: auto; }
+  @media (max-width: 600px) {
+    .section-heading h2 { width: 100%; }
+    .section-heading > a { margin-left: 0; }
+  }
 }
 .home-previews {
   display: grid;

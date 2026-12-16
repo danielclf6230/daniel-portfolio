@@ -62,11 +62,14 @@
     margin-top: 4rem;
   }
 
-  > h2 {
+  .project-heading { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.8rem; }
+
+  h2 {
+    flex: 1;
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    margin: 0 0 1.8rem;
+    margin: 0;
     color: white;
     font: 700 2.8rem/1.2 var(--display);
 

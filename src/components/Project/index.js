@@ -1,3 +1,4 @@
+import useProjectCarousel from './useProjectCarousel'
 import AnimatedLetters from '../AnimatedLetters'
 import './index.scss'
 import { FiBookOpen, FiBriefcase, FiGrid, FiList } from 'react-icons/fi'
@@ -33,26 +34,36 @@ const Project = () => {
         </div>
       </header>
       {projectSections.map(({ title, projects }) => (
-        <section className="project-section" key={title} aria-labelledby={title}>
-          <h2 id={title}>
-            {title === 'School' ? <FiBookOpen /> : <FiBriefcase />}
-            {title}
-          </h2>
-          <div
-            className={isList ? 'project-list compact' : 'project-list'}
-            style={{
-              '--columns': Math.min(4, projects.length),
-
-            }}
-          >
-            {projects.map((project) => (
-              <ProjectItem key={project.id} project={project} listView={isList} />
-            ))}
-          </div>
-        </section>
+        <ProjectSection key={title} title={title} projects={projects} isList={isList} />
       ))}
     </main>
   )
 }
 
 export default Project
+
+function ProjectSection({ title, projects, isList }) {
+  const carousel = !isList && projects.length > 4
+  const { controls, track } = useProjectCarousel(title, carousel)
+
+  return (
+    <section className="project-section" aria-labelledby={title}>
+      <div className="project-heading">
+        <h2 id={title}>
+          {title === 'School' ? <FiBookOpen /> : <FiBriefcase />}
+          {title}
+        </h2>
+        {controls}
+      </div>
+      <div
+        {...track}
+        className={isList ? 'project-list compact' : carousel ? 'project-list carousel-row' : 'project-list'}
+        style={{ '--columns': Math.min(4, projects.length) }}
+      >
+        {projects.map(project => (
+          <ProjectItem key={project.id} project={project} listView={isList} />
+        ))}
+      </div>
+    </section>
+  )
+}

@@ -1,14 +1,14 @@
+import useProjectCarousel from '../Project/useProjectCarousel'
 import { DownloadResume } from '../Resume'
 import { workProjects } from '../helpers/WorkProjects'
 import { FiArrowRight } from 'react-icons/fi'
 import LogoTitle from '../../assets/images/logo-d.png'
+import codexIcon from '../../assets/images/codex.svg'
 import { Link } from 'react-router-dom'
 import './index.scss'
 import AnimatedLetters from '../AnimatedLetters'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
-  faCss3,
-  faHtml5,
   faJava,
   faJsSquare,
   faReact,
@@ -16,6 +16,8 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 
 const Home = () => {
+  const carousel = workProjects.length > 4
+  const { controls, track } = useProjectCarousel('selected work', carousel)
   return (
     <main className="home-page">
       <div className="home-hero">
@@ -35,7 +37,7 @@ const Home = () => {
             <AnimatedLetters start={21}>Developer.</AnimatedLetters>
           </span>
         </h1>
-        <h2>I build tools for onboarding, fleet billing and travel planning with React, Node.js and MySQL.</h2>
+        <h2>I design and build web applications that help teams automate routine work, from onboarding new hires to generating invoices.</h2>
         <div className="action-row">
           <Link to="/project" className="portfolio-button primary">
             View my work <FiArrowRight />
@@ -47,10 +49,18 @@ const Home = () => {
       <div className="stage-cube-cont">
         <div className="cubespinner">
           <div className="face1">
-            <FontAwesomeIcon icon={faHtml5} color="#F06529" />
+            <img src={codexIcon} alt="OpenAI Codex" style={{ width: '1em', height: '1em' }} />
           </div>
           <div className="face2">
-            <FontAwesomeIcon icon={faCss3} color="#28A4D9" />
+            <svg width="1em" height="1em" viewBox="0 0 100 100" role="img" aria-label="REST API">
+              <title>REST API</title>
+              <g fill="none" stroke="#075e71" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 32A44 44 0 0 1 87 25l-1-15m1 15-15-1" />
+                <path d="M90 68A44 44 0 0 1 13 75l1 15m-1-15 15 1" />
+              </g>
+              <text x="50" y="45" textAnchor="middle" fill="#063e53" fontFamily="var(--display)" fontSize="20" fontWeight="700">REST</text>
+              <text x="50" y="71" textAnchor="middle" fill="#063e53" fontFamily="var(--display)" fontSize="29" fontWeight="700">API</text>
+            </svg>
           </div>
           <div className="face3">
             <FontAwesomeIcon icon={faReact} color="#5ED4F4" />
@@ -71,8 +81,9 @@ const Home = () => {
         <div className="section-heading">
           <h2>Selected work</h2>
           <Link to="/playground">Try the demos <FiArrowRight /></Link>
+          {controls}
         </div>
-        <div className="home-previews">
+        <div {...track} className={carousel ? "home-previews carousel-row" : "home-previews"}>
           {workProjects.map(({ id, image, name, category }) => (
             <Link key={id} to={'/project/' + id}>
               <img src={image} alt="" />
