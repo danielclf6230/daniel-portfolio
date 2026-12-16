@@ -1,3 +1,9 @@
+import documents from '../../assets/images/work/recruit-2.jpg'
+import licence from '../../assets/images/work/recruit-3.jpg'
+import historyReview from '../../assets/images/work/recruit-9.jpg'
+import signature from '../../assets/images/work/recruit-10.jpg'
+import jobs from '../../assets/images/work/jobs.jpg'
+import posting from '../../assets/images/work/posting.jpg'
 import agentTeam from '../../assets/images/work/agent-team.jpg'
 import agentSchedule from '../../assets/images/work/agent-schedule.jpg'
 import home from '../../assets/images/work/home.jpg'
@@ -14,10 +20,58 @@ import invoice from '../../assets/images/work/invoice.jpg'
 import scheduler from '../../assets/images/work/scheduler.jpg'
 import editor from '../../assets/images/work/editor.jpg'
 import trip from '../../assets/images/work/trip.jpg'
+import tripWheel from '../../assets/images/work/trip-wheel.jpg'
+import tripNotes from '../../assets/images/work/trip-notes.jpg'
+import tripTranslate from '../../assets/images/work/trip-translate.jpg'
 import tripShopping from '../../assets/images/work/trip-Shopping.jpg'
 import tripExchange from '../../assets/images/work/trip-Exchange.jpg'
 
 export const workProjects = [
+  {
+    id: 'recruitment-app',
+    name: 'Recruitment App',
+    category: 'Hiring & onboarding',
+    image: jobs,
+    summary: 'Candidates search local openings, import work history from a résumé and sign their application online.',
+    lead: 'A job board and guided application process for drivers.',
+    overview:
+      'Applicants can compare openings by city and check job requirements before applying. The onboarding form walks drivers through licence details, qualifications and employment history. They can review imported entries before signing.',
+    highlights: ['React', 'Node.js', 'MySQL'],
+    skills: ['React', 'Bootstrap', 'Node.js', 'Express', 'MySQL', 'React Signature Canvas'],
+    background: 'linear-gradient(135deg, #91d6ed, #22558a)',
+    images: [
+      {
+        url: jobs,
+        title: 'Open positions',
+        caption: 'Search by job title or browse openings grouped by city.',
+      },
+      {
+        url: posting,
+        title: 'Position details',
+        caption: 'Read the job description and check the closing date before applying.',
+      },
+      {
+        url: documents,
+        title: 'Work permit and U.S. visa',
+        caption: 'Drivers can attach a Canadian work permit and a U.S. visa as separate PDF or image files.',
+      },
+      {
+        url: licence,
+        title: 'Driver’s licence',
+        caption: 'Enter the issuing province, licence class, conditions and expiry date.',
+      },
+      {
+        url: historyReview,
+        title: 'Work history review',
+        caption: 'Check employment and education dates for gaps across the last ten years.',
+      },
+      {
+        url: signature,
+        title: 'Digital signature',
+        caption: 'Review or redraw the signature before submitting the application.',
+      },
+    ],
+  },
   {
     id: 'hr-portal',
     name: 'HR Portal',
@@ -143,6 +197,21 @@ export const workProjects = [
         url: tripExchange,
         title: 'Currency converter',
         caption: 'Enter an amount to see its value in another currency.',
+      },
+      {
+        url: tripWheel,
+        title: 'Who pays?',
+        caption: 'Spin the wheel to pick who pays and see how often each traveler has been picked.',
+      },
+      {
+        url: tripNotes,
+        title: 'Shared trip notes',
+        caption: 'Keep meeting points, packing reminders and daily plans in one shared note.',
+      },
+      {
+        url: tripTranslate,
+        title: 'Voice and photo translation',
+        caption: 'Choose languages for a conversation or upload a photo to translate signs and menus.',
       },
     ],
   },
